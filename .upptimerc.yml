@@ -1,31 +1,32 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# The status page (docs/design/production-hosting.md, decision 12): Upptime, in
+# a public repository of its own. This file is that repository's
+# .upptimerc.yml; deploy/aws/README.md, The status page, has the steps. Nothing
+# of it runs on AWS or behind Cloudflare: GitHub Actions checks, GitHub issues
+# are the incidents, GitHub Pages serves the page.
+owner: trovato-status
+repo: trovato-status.github.io
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Sites
+    url: https://trovato.site
+  - name: A hosted site
+    url: https://trovato.rs
+  - name: Signing in
+    url: https://trovato.site/user/login
+  - name: Saving and editing
+    url: https://trovato.site/health/ready
+
+assignees:
+  - jeremyandrews
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
-  navbar:
-    - title: Status
-      href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+  # A CNAME in Cloudflare to trovato-status.github.io, DNS only (grey cloud):
+  # proxied, the page would be down with Cloudflare.
+  cname: status.trovato.site
+  name: Trovato status
+  introTitle: "Is trovato.site up?"
+  introMessage: Checked every five minutes, from outside.
+  publish: true
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+workflowSchedule:
+  uptime: "*/5 * * * *"
